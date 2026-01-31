@@ -1,0 +1,389 @@
+{
+  "name": "AI AGENT",
+  "nodes": [
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1J3rEStr_h0pQM7EuZD46pqma5K1HN5EmZ6c7--PE6lE",
+          "mode": "list",
+          "cachedResultName": "Agency sheet",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1J3rEStr_h0pQM7EuZD46pqma5K1HN5EmZ6c7--PE6lE/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 967724290,
+          "mode": "list",
+          "cachedResultName": "Services",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1J3rEStr_h0pQM7EuZD46pqma5K1HN5EmZ6c7--PE6lE/edit#gid=967724290"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.7,
+      "position": [
+        160,
+        224
+      ],
+      "id": "ef46d446-a371-45a9-b2b1-9924ffd8a799",
+      "name": "services sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "HD4086nnNYkhL4kz",
+          "name": "Google Sheets account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1J3rEStr_h0pQM7EuZD46pqma5K1HN5EmZ6c7--PE6lE",
+          "mode": "list",
+          "cachedResultName": "Agency sheet",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1J3rEStr_h0pQM7EuZD46pqma5K1HN5EmZ6c7--PE6lE/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 707806634,
+          "mode": "list",
+          "cachedResultName": "FAQs",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1J3rEStr_h0pQM7EuZD46pqma5K1HN5EmZ6c7--PE6lE/edit#gid=707806634"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.7,
+      "position": [
+        432,
+        112
+      ],
+      "id": "c887a3d2-f7b8-43db-acad-49bc897d93c2",
+      "name": "FAQS",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "HD4086nnNYkhL4kz",
+          "name": "Google Sheets account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $json.messages[0].text.body }}",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        16,
+        -48
+      ],
+      "id": "e5ec458a-cb68-4df6-aa7b-dc5c83eec395",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "updates": [
+          "messages"
+        ],
+        "options": {
+          "messageStatusUpdates": [
+            "all"
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.whatsAppTrigger",
+      "typeVersion": 1,
+      "position": [
+        -192,
+        -48
+      ],
+      "id": "9359dfab-e54c-472d-aba9-7b3a0b3d4555",
+      "name": "WhatsApp Trigger",
+      "webhookId": "72920bc4-3b20-438f-8828-988e79c0949e",
+      "credentials": {
+        "whatsAppTriggerApi": {
+          "id": "MJUSYMsdIIpYDiBt",
+          "name": "WhatsApp OAuth account 8"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "mode": "list",
+          "value": "gpt-4.1-mini"
+        },
+        "builtInTools": {},
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.3,
+      "position": [
+        -128,
+        160
+      ],
+      "id": "ca549cf9-376e-4cc2-b885-e903fd8baaa7",
+      "name": "OpenAI Chat Model",
+      "credentials": {
+        "openAiApi": {
+          "id": "7ZaQ83PdnMJTFW95",
+          "name": "OpenAi account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "send",
+        "phoneNumberId": "949530564914887",
+        "recipientPhoneNumber": "+923452526998",
+        "textBody": "={{ $json.output }}",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.whatsApp",
+      "typeVersion": 1.1,
+      "position": [
+        400,
+        -64
+      ],
+      "id": "2d42446f-ea78-44f3-93a9-82f71f9dca3f",
+      "name": "Send message",
+      "webhookId": "8d685dab-4c1e-4673-b217-17f7f0f94cd9",
+      "credentials": {
+        "whatsAppApi": {
+          "id": "02krt5M0ACP5oRiW",
+          "name": "WhatsApp account 8"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1J3rEStr_h0pQM7EuZD46pqma5K1HN5EmZ6c7--PE6lE",
+          "mode": "list",
+          "cachedResultName": "Agency sheet",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1J3rEStr_h0pQM7EuZD46pqma5K1HN5EmZ6c7--PE6lE/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 441181079,
+          "mode": "list",
+          "cachedResultName": "Bookings",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1J3rEStr_h0pQM7EuZD46pqma5K1HN5EmZ6c7--PE6lE/edit#gid=441181079"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "booking_id": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('booking_id', ``, 'string') }}",
+            "customer_name": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('customer_name', ``, 'string') }}",
+            "service": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('service', ``, 'string') }}",
+            "phone_number": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('phone_number', ``, 'string') }}",
+            "email": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('email', ``, 'string') }}",
+            "status": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('status', ``, 'string') }}",
+            "date": "={{ $now.format('yyyy-mm-dd hh-mm-ss a') }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "booking_id",
+              "displayName": "booking_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "customer_name",
+              "displayName": "customer_name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "service",
+              "displayName": "service",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "phone_number",
+              "displayName": "phone_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "email",
+              "displayName": "email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "date",
+              "displayName": "date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "status",
+              "displayName": "status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.7,
+      "position": [
+        336,
+        208
+      ],
+      "id": "283234f9-6ae5-41e1-8d0f-0fe475047b97",
+      "name": "bookings",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "HD4086nnNYkhL4kz",
+          "name": "Google Sheets account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sessionIdType": "customKey",
+        "sessionKey": "={{ $json.contacts[0].wa_id }}"
+      },
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.3,
+      "position": [
+        32,
+        160
+      ],
+      "id": "336cba82-eda7-454c-8263-680ffd58003a",
+      "name": "Simple Memory"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "services sheet": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "FAQS": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "WhatsApp Trigger": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent": {
+      "main": [
+        [
+          {
+            "node": "Send message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "bookings": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "availableInMCP": false
+  },
+  "versionId": "a4ae0900-5380-46d3-83bd-93288ce289b1",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "515143cea29e810afd966e65b57dffaf46da6abbc83326d49fc9e358c3f0ae5a"
+  },
+  "id": "BkBESs6Rllr7FdG_qB4B_",
+  "tags": [
+    {
+      "updatedAt": "2026-01-22T05:57:33.833Z",
+      "createdAt": "2026-01-22T05:57:33.833Z",
+      "id": "LioMrLKN61j5LLOx",
+      "name": "whatsapp"
+    }
+  ]
+}
